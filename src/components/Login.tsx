@@ -17,14 +17,93 @@ import {
 type RoleTab = "member" | "admin";
 type AdminRole = "master" | "survey";
 type MemberStep = "mobile" | "otp";
+type Lang = "mr" | "en";
 
 const OTP_LENGTH = 6;
 const RESEND_SECONDS = 30;
+
+// Default language is Marathi (mr). Add/adjust keys here only —
+const STRINGS: Record<Lang, Record<string, string>> = {
+  mr: {
+    logoname:"कोहली समाज",
+    welcomeBack: "आपल्या समाजामध्ये पुन्हा स्वागत आहे",
+    member: "सदस्य",
+    admin: "प्रशासक",
+    communityMember: "समाज सदस्य",
+    loginWithMobile: "आपल्या मोबाईल क्रमांकाने लॉगिन करा",
+    mobileNumber: "मोबाईल क्रमांक",
+    mobileError: "कृपया वैध १०-अंकी मोबाईल क्रमांक टाका",
+    sendOtp: "OTP पाठवा",
+    sendingOtp: "OTP पाठवत आहे",
+    alsoSurveyTeam: "सर्वेक्षण टीमचा भाग आहात?",
+    useAdminLogin: "प्रशासक लॉगिन वापरा",
+    changeNumber: "क्रमांक बदला",
+    verifyOtp: "OTP सत्यापित करा",
+    enterCode: "६-अंकी कोड टाका",
+    sentTo: "याकडे पाठवले",
+    didntGetCode: "कोड मिळाला नाही?",
+    resendIn: "पुन्हा पाठवा",
+    resendOtp: "पुन्हा OTP पाठवा",
+    verifyContinue: "सत्यापित करा आणि पुढे जा",
+    verifying: "सत्यापित करत आहे",
+    authorizedAccess: "अधिकृत प्रवेश",
+    chooseAdminRole: "आपली प्रशासक भूमिका निवडा",
+    masterAdmin: "मुख्य प्रशासक",
+    surveyUser: "सर्वेक्षण वापरकर्ता",
+    username: "वापरकर्तानाव",
+    usernamePlaceholder: "आपले वापरकर्तानाव टाका",
+    password: "पासवर्ड",
+    forgotPassword: "पासवर्ड विसरलात?",
+    loginAs: "लॉगिन करा",
+    loggingIn: "लॉगिन होत आहे",
+    linkNote:
+      "आधीच सदस्य लॉगिनसाठी वापरलेल्या मोबाईल क्रमांकाने सर्वेक्षण वापरकर्ता म्हणून लॉगिन करत आहात? दोन्ही प्रोफाईल आपोआप जोडली जातील.",
+  },
+  en: {
+    logoname:"Kohali Samaj",
+    welcomeBack: "Welcome back to your community",
+    member: "Member",
+    admin: "Admin",
+    communityMember: "Community member",
+    loginWithMobile: "Login with your mobile number",
+    mobileNumber: "Mobile number",
+    mobileError: "Enter a valid 10-digit mobile number",
+    sendOtp: "Send OTP",
+    sendingOtp: "Sending OTP",
+    alsoSurveyTeam: "Also part of the survey team?",
+    useAdminLogin: "Use Admin Login",
+    changeNumber: "Change number",
+    verifyOtp: "Verify OTP",
+    enterCode: "Enter the 6-digit code",
+    sentTo: "Sent to",
+    didntGetCode: "Didn't get the code?",
+    resendIn: "Resend in",
+    resendOtp: "Resend OTP",
+    verifyContinue: "Verify & continue",
+    verifying: "Verifying",
+    authorizedAccess: "Authorized access",
+    chooseAdminRole: "Choose your admin role",
+    masterAdmin: "Master Admin",
+    surveyUser: "Survey User",
+    username: "Username",
+    usernamePlaceholder: "Enter your username",
+    password: "Password",
+    forgotPassword: "Forgot password?",
+    loginAs: "Login as",
+    loggingIn: "Logging in",
+    linkNote:
+      "Logging in as Survey User with a mobile number already used for Member login? Both profiles link automatically.",
+  },
+};
 
 export function LoginPage() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<RoleTab>("member");
   const [adminRole, setAdminRole] = useState<AdminRole>("master");
+
+  // language — defaults to Marathi
+  const [lang, setLang] = useState<Lang>("mr");
+  const t = STRINGS[lang];
 
   // member / OTP flow
   const [memberStep, setMemberStep] = useState<MemberStep>("mobile");
@@ -167,23 +246,54 @@ export function LoginPage() {
       <div className="w-full max-w-[430px] flex flex-col px-5">
 
         {/* ---- hero: logo + heading sit directly on the page background ---- */}
-        <div className="text-center px-1 pb-6 shrink-0">
+        <div className="relative text-center px-1 pb-6 shrink-0">
+          
+
           <div className="relative mx-auto mb-3.5 grid h-[70px] w-[70px] place-items-center rounded-full border-2 border-[var(--gold-100)]/60 bg-[linear-gradient(160deg,var(--gold-300),var(--gold-500))] shadow-[0_6px_18px_rgba(0,0,0,0.3)]">
             <img src={logo} alt="logo" />
           </div>
           <h1 className="kc-font-display text-[21px] font-extrabold text-white tracking-wide">
-            Kohali Samaj
+            {t.logoname}
           </h1>
           <p className="mt-1.5 text-[12.5px] font-medium text-[var(--gold-300)]/90">
-            Welcome back to your community
+            {t.welcomeBack}
           </p>
+          {/* language toggle — MR / EN pill, top-right of the hero */}
+          <div
+            role="tablist"
+            aria-label="Language"
+            className="mx-auto w-max mt-3 flex rounded-full border border-[var(--gold-100)]/40 bg-black/15 p-0.5 backdrop-blur-sm"
+          >
+            <button
+              role="tab"
+              aria-selected={lang === "mr"}
+              onClick={() => setLang("mr")}
+              className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition-colors duration-150 ${
+                lang === "mr"
+                  ? "bg-[var(--gold-300)] text-[var(--maroon-950)]"
+                  : "text-[var(--gold-100)]/80 hover:text-[var(--gold-100)]"
+              }`}
+            >
+              मराठी
+            </button>
+            <button
+              role="tab"
+              aria-selected={lang === "en"}
+              onClick={() => setLang("en")}
+              className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition-colors duration-150 ${
+                lang === "en"
+                  ? "bg-[var(--gold-300)] text-[var(--maroon-950)]"
+                  : "text-[var(--gold-100)]/80 hover:text-[var(--gold-100)]"
+              }`}
+            >
+              EN
+            </button>
+          </div>
         </div>
 
         {/* ---- card ---- */}
         <div className="w-full rounded-[24px] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.35)] px-[22px] pt-[26px] pb-7">
 
-            {/* role switcher — hidden once member has moved into OTP entry,
-                so the tabs don't invite switching mid-verification */}
             {!(tab === "member" && memberStep === "otp") && (
               <div role="tablist" aria-label="Login type" className="flex rounded-xl bg-[var(--gold-100)] p-1 mb-[22px]">
                 <button
@@ -197,7 +307,7 @@ export function LoginPage() {
                   }`}
                 >
                   <Phone size={14} />
-                  Member
+                  {t.member}
                 </button>
                 <button
                   role="tab"
@@ -210,7 +320,7 @@ export function LoginPage() {
                   }`}
                 >
                   <ShieldCheck size={14} />
-                  Admin
+                  {t.admin}
                 </button>
               </div>
             )}
@@ -219,14 +329,14 @@ export function LoginPage() {
               memberStep === "mobile" ? (
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--gold-600)] mb-1">
-                    Community member
+                    {t.communityMember}
                   </p>
                   <h2 className="text-[16.5px] font-extrabold text-[var(--maroon-950)] mb-[18px]">
-                    Login with your mobile number
+                    {t.loginWithMobile}
                   </h2>
 
                   <label htmlFor="mobile" className="block text-[12.5px] font-semibold text-[var(--ink)] mb-1.5">
-                    Mobile number
+                    {t.mobileNumber}
                   </label>
                   <div
                     className={`flex items-center gap-2 rounded-xl border bg-[var(--cream)] px-3 py-3 transition-colors duration-150 ${
@@ -251,7 +361,7 @@ export function LoginPage() {
                   </div>
                   {mobile.length > 0 && !mobileValid && (
                     <p className="mt-1.5 text-[11.5px] font-medium text-red-500">
-                      Enter a valid 10-digit mobile number
+                      {t.mobileError}
                     </p>
                   )}
 
@@ -263,20 +373,20 @@ export function LoginPage() {
                     {isLoading ? (
                       <>
                         <Loader2 size={15} className="animate-spin" />
-                        Sending OTP
+                        {t.sendingOtp}
                       </>
                     ) : (
                       <>
-                        Send OTP
+                        {t.sendOtp}
                         <ArrowRight size={15} />
                       </>
                     )}
                   </button>
 
                   <p className="mt-3.5 text-center text-[11.5px] text-[var(--muted-foreground)]">
-                    Also part of the survey team?{" "}
+                    {t.alsoSurveyTeam}{" "}
                     <button onClick={() => switchTab("admin")} className="font-bold text-[var(--maroon-800)] underline-offset-2 hover:underline">
-                      Use Admin Login
+                      {t.useAdminLogin}
                     </button>
                   </p>
                 </div>
@@ -287,21 +397,21 @@ export function LoginPage() {
                     className="inline-flex items-center gap-1 rounded-full border border-[var(--gold-500)]/30 px-2.5 py-1 text-[11.5px] font-semibold text-[var(--maroon-800)] mb-4 transition-colors duration-150 hover:bg-[var(--gold-100)]"
                   >
                     <ArrowLeft size={12} />
-                    Change number
+                    {t.changeNumber}
                   </button>
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-[linear-gradient(150deg,var(--maroon-800),var(--maroon-950))] shadow-[0_6px_16px_rgba(90,10,20,0.25)] mb-3.5">
                     <MessageSquareText size={18} className="text-[var(--gold-300)]" />
                   </span>
 
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--gold-600)] mb-1">
-                    Verify OTP
+                    {t.verifyOtp}
                   </p>
                   <h2 className="text-[16.5px] font-extrabold text-[var(--maroon-950)] mb-2">
-                    Enter the 6-digit code
+                    {t.enterCode}
                   </h2>
 
                   <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--gold-500)]/35 bg-[var(--cream)] px-3 py-2 mb-6 text-[12px] text-[var(--muted-foreground)]">
-                    Sent to <span className="font-bold text-[var(--ink)]">+91 {mobile}</span>
+                    {t.sentTo} <span className="font-bold text-[var(--ink)]">+91 {mobile}</span>
                   </div>
 
                   <div
@@ -331,13 +441,13 @@ export function LoginPage() {
                   )}
 
                   <div className="flex items-center justify-center gap-1.5 mt-4 mb-6 text-[11.5px]">
-                    <span className="text-[var(--muted-foreground)]">Didn't get the code?</span>
+                    <span className="text-[var(--muted-foreground)]">{t.didntGetCode}</span>
                     <button
                       onClick={handleResendOtp}
                       disabled={resendIn > 0 || isLoading}
                       className="font-bold text-[var(--maroon-800)] disabled:text-[var(--muted-foreground)] disabled:cursor-not-allowed hover:underline underline-offset-2 disabled:hover:no-underline"
                     >
-                      {resendIn > 0 ? `Resend in ${resendIn}s` : "Resend OTP"}
+                      {resendIn > 0 ? `${t.resendIn} ${resendIn}s` : t.resendOtp}
                     </button>
                   </div>
 
@@ -349,11 +459,11 @@ export function LoginPage() {
                     {isLoading ? (
                       <>
                         <Loader2 size={15} className="animate-spin" />
-                        Verifying
+                        {t.verifying}
                       </>
                     ) : (
                       <>
-                        Verify & continue
+                        {t.verifyContinue}
                         <ArrowRight size={15} />
                       </>
                     )}
@@ -363,10 +473,10 @@ export function LoginPage() {
             ) : (
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--gold-600)] mb-1">
-                  Authorized access
+                  {t.authorizedAccess}
                 </p>
                 <h2 className="text-[16.5px] font-extrabold text-[var(--maroon-950)] mb-[18px]">
-                  Choose your admin role
+                  {t.chooseAdminRole}
                 </h2>
 
                 <div className="grid grid-cols-2 gap-2.5 mb-4">
@@ -382,7 +492,7 @@ export function LoginPage() {
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(150deg,var(--maroon-800),var(--maroon-950))]">
                       <ShieldCheck size={16} className="text-[var(--gold-300)]" />
                     </span>
-                    <span className="text-[11.5px] font-bold text-[var(--maroon-950)]">Master Admin</span>
+                    <span className="text-[11.5px] font-bold text-[var(--maroon-950)]">{t.masterAdmin}</span>
                   </button>
                   <button
                     aria-pressed={adminRole === "survey"}
@@ -396,18 +506,18 @@ export function LoginPage() {
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(150deg,var(--maroon-800),var(--maroon-950))]">
                       <ClipboardList size={16} className="text-[var(--gold-300)]" />
                     </span>
-                    <span className="text-[11.5px] font-bold text-[var(--maroon-950)]">Survey User</span>
+                    <span className="text-[11.5px] font-bold text-[var(--maroon-950)]">{t.surveyUser}</span>
                   </button>
                 </div>
 
                 <label htmlFor="username" className="block text-[12.5px] font-semibold text-[var(--ink)] mb-1.5">
-                  Username
+                  {t.username}
                 </label>
                 <div className="rounded-xl border border-[var(--gold-500)]/35 bg-[var(--cream)] px-3 py-3 mb-3 focus-within:border-[var(--gold-500)] transition-colors duration-150">
                   <input
                     id="username"
                     type="text"
-                    placeholder="Enter your username"
+                    placeholder={t.usernamePlaceholder}
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     className="w-full bg-transparent text-[14px] font-medium text-[var(--ink)] placeholder:text-[var(--muted-foreground)] outline-none"
@@ -415,7 +525,7 @@ export function LoginPage() {
                 </div>
 
                 <label htmlFor="password" className="block text-[12.5px] font-semibold text-[var(--ink)] mb-1.5">
-                  Password
+                  {t.password}
                 </label>
                 <div className="flex items-center gap-2 rounded-xl border border-[var(--gold-500)]/35 bg-[var(--cream)] px-3 py-3 mb-2 focus-within:border-[var(--gold-500)] transition-colors duration-150">
                   <Lock size={14} className="text-[var(--gold-600)]" />
@@ -439,7 +549,7 @@ export function LoginPage() {
 
                 <div className="flex justify-end mb-4">
                   <button type="button" className="text-[11.5px] font-bold text-[var(--maroon-800)] underline-offset-2 hover:underline">
-                    Forgot password?
+                    {t.forgotPassword}
                   </button>
                 </div>
 
@@ -451,19 +561,18 @@ export function LoginPage() {
                   {isLoading ? (
                     <>
                       <Loader2 size={15} className="animate-spin" />
-                      Logging in
+                      {t.loggingIn}
                     </>
                   ) : (
                     <>
-                      Login as {adminRole === "master" ? "Master Admin" : "Survey User"}
+                      {t.loginAs} {adminRole === "master" ? t.masterAdmin : t.surveyUser}
                       <ArrowRight size={15} />
                     </>
                   )}
                 </button>
 
                 <p className="mt-3.5 text-center text-[10.5px] text-[var(--muted-foreground)] leading-relaxed px-1">
-                  Logging in as Survey User with a mobile number already used for
-                  Member login? Both profiles link automatically.
+                  {t.linkNote}
                 </p>
               </div>
             )}

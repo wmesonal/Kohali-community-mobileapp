@@ -8,6 +8,17 @@ import {
 import { MobileLayout } from "./components/layouts/MobileLayout";
 import { LoginPage } from "./components/Login";
 import { Home } from "./components/pages/Home";
+import About from "./components/pages/AboutUs";
+import History from "./components/pages/History";
+import VisionMission from "./components/pages/VisionMission";
+import Education from "./components/pages/Education";
+import Employment from "./components/pages/Employment";
+import SocialJustice from "./components/pages/SocialJustice";
+import YouthDevelopment from "./components/pages/YouthDevelopment";
+import WomenEmpowerment from "./components/pages/WomenEmpowerment";
+import HealthAwareness from "./components/pages/HealthAwareness";
+import CommunityHalls from "./components/pages/CommunityHalls";
+import CommunityWelfare from "./components/pages/CommunityWelfare";
 import Profile from "./components/pages/Profile";
 import Family from "./components/pages/Family";
 import ExecutiveCommittee from "./components/pages/ExecutiveCommittee";
@@ -63,6 +74,17 @@ export default function App() {
 
         <Route element={<MobileLayout />}>
           <Route path="/home" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/history" element={<History />} />
+          <Route path="/vision-mission" element={<VisionMission />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/employment" element={<Employment />} />
+          <Route path="/social-justice" element={<SocialJustice />} />
+          <Route path="/youth-development" element={<YouthDevelopment />} />
+          <Route path="/women-empowerment" element={<WomenEmpowerment />} />
+          <Route path="/health-awareness" element={<HealthAwareness />} />
+          <Route path="/community-welfare" element={<CommunityWelfare />} />
+          <Route path="/community-halls" element={<CommunityHalls />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/family" element={<Family />} />
           <Route path="/committee" element={<ExecutiveCommittee />} />

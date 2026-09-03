@@ -60,28 +60,6 @@ const defaultProfile: ProfileData = {
 };
 
 
-// ---------- Warli motif — brand watermark, reused from the Home screen language ----------
-
-const CardMotif: FC<{ className?: string }> = ({ className = "" }) => (
-  <svg
-    className={className}
-    viewBox="0 0 160 160"
-    fill="none"
-    preserveAspectRatio="xMidYMid slice"
-  >
-    <g stroke="var(--gold-300)" strokeWidth="1.4" strokeLinecap="round" opacity="0.16">
-      <circle cx="128" cy="30" r="6" />
-      <path d="M128 36 L128 56" />
-      <path d="M128 42 L116 50" />
-      <path d="M128 42 L140 50" />
-      <path d="M128 56 L118 70" />
-      <path d="M128 56 L138 70" />
-      <circle cx="150" cy="78" r="3" />
-      <circle cx="104" cy="14" r="3" />
-    </g>
-  </svg>
-);
-
 // ---------- List row — tactile, tappable when a href is supplied ----------
 
 interface ListRowProps {
@@ -176,15 +154,7 @@ export default function Profile({
               <div
                 className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(60deg,rgba(212,175,55,0.05)_0_1.5px,transparent_1.5px_26px),repeating-linear-gradient(-60deg,rgba(212,175,55,0.05)_0_1.5px,transparent_1.5px_26px)]"
               />
-              {/* foil shine streak */}
-              <div className="pointer-events-none absolute -left-12 -top-20 h-64 w-28 rotate-[22deg] bg-[linear-gradient(90deg,transparent,rgba(240,213,133,0.22),transparent)] md:h-80 md:w-36" />
-
-              {/* brand watermark motif */}
-              <CardMotif className="pointer-events-none absolute right-0 top-0 h-24 w-24 md:h-32 md:w-32" />
-
-              {/* inner top hairline for a "card edge" feel */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(240,213,133,0.5),transparent)]" />
-
+            
               {/* org name + verified seal */}
               <div className="relative z-10 mb-4 flex items-center justify-between md:mb-6">
                 <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--gold-300)] md:text-[13px]">

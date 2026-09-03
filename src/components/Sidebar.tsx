@@ -33,17 +33,17 @@ const secondaryLinks = [
 
 // Kohali Samaj — About/heritage submenu.
 const kohaliSamajLinks = [
-  { to: "/kohali-samaj/about", label: "About Kohali Samaj" },
-  { to: "/kohali-samaj/history", label: "History & Origin" },
-  { to: "/kohali-samaj/vision-mission", label: "Vision & Mission" },
-  { to: "/kohali-samaj/education", label: "Education" },
-  { to: "/kohali-samaj/employment", label: "Employment" },
-  { to: "/kohali-samaj/social-justice", label: "Social Justice" },
-  { to: "/kohali-samaj/youth-development", label: "Youth Development" },
-  { to: "/kohali-samaj/women-empowerment", label: "Women Empowerment" },
-  { to: "/kohali-samaj/health-awareness", label: "Health Awareness" },
-  { to: "/kohali-samaj/community-welfare", label: "Community Welfare" },
-  { to: "/kohali-samaj/community-halls", label: "Community Halls" },
+  { to: "/about", label: "About Kohali Samaj" },
+  { to: "/history", label: "History & Origin" },
+  { to: "/vision-mission", label: "Vision & Mission" },
+  { to: "/education", label: "Education" },
+  { to: "/employment", label: "Employment" },
+  { to: "/social-justice", label: "Social Justice" },
+  { to: "/youth-development", label: "Youth Development" },
+  { to: "/women-empowerment", label: "Women Empowerment" },
+  { to: "/health-awareness", label: "Health Awareness" },
+  { to: "/community-welfare", label: "Community Welfare" },
+  { to: "/community-halls", label: "Community Halls" },
 ];
 
 // Small ornamental divider — flanking hairlines with a center diamond,
